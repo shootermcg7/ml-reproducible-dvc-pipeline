@@ -1,0 +1,10 @@
+stages:
+  train:
+    cmd: python src/train.py --seed ${seed} --size ${size}
+    deps:
+      - src/train.py
+    params:
+      - seed
+      - size
+    outs:
+      - models/run.json

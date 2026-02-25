@@ -1,0 +1,18 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python src/train.py --seed 42 --size 8
+    deps:
+    - path: src/train.py
+      hash: md5
+      md5: 4420fc6ebecf251991b221a1940762f5
+      size: 962
+    params:
+      params.yaml:
+        seed: 42
+        size: 8
+    outs:
+    - path: models/run.json
+      hash: md5
+      md5: f285f5aeaa3dcbbee4cbfdcaf1dc8e07
+      size: 182

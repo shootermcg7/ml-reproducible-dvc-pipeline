@@ -1,18 +1,37 @@
 schema: '2.0'
 stages:
   train:
-    cmd: python src/train.py --seed 42 --size 8
+    cmd: python src/train.py --seed 42
     deps:
+    - path: data/processed.txt
+      hash: md5
+      md5: 0f117fb6a9c6e78d39b455dd5ee482ce
+      size: 26
     - path: src/train.py
       hash: md5
-      md5: 4420fc6ebecf251991b221a1940762f5
-      size: 962
+      md5: ca4d4e025744d3d1bc68e8ce055cd369
+      size: 799
     params:
       params.yaml:
         seed: 42
-        size: 8
     outs:
     - path: models/run.json
       hash: md5
-      md5: f285f5aeaa3dcbbee4cbfdcaf1dc8e07
-      size: 182
+      md5: e6c7bbc40f8ddd008f323e2b0a84764e
+      size: 141
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw.txt
+      hash: md5
+      md5: 702fafd8f5b2734dce5653c0a8a077c2
+      size: 22
+    - path: src/preprocess.py
+      hash: md5
+      md5: a61268f854661321de10b06fe765f095
+      size: 571
+    outs:
+    - path: data/processed.txt
+      hash: md5
+      md5: 0f117fb6a9c6e78d39b455dd5ee482ce
+      size: 26

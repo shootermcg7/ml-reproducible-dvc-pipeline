@@ -1,10 +1,18 @@
 stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/raw.txt
+    outs:
+      - data/processed.txt
+
   train:
-    cmd: python src/train.py --seed ${seed} --size ${size}
+    cmd: python src/train.py --seed ${seed}
     deps:
       - src/train.py
+      - data/processed.txt
     params:
       - seed
-      - size
     outs:
       - models/run.json

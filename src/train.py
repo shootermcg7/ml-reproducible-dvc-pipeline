@@ -1,37 +1,32 @@
-import json
-import random
-import argparse
+import pandas as pd
 from pathlib import Path
+from sklearn.linear_model import LogisticRegression
+import joblib
 
-def train(seed: int):
-    input_path = Path("data/processed.txt")
+TRAIN_PATH = Path("data/processed/train.csv")
+MODEL_DIR = Path("models")
+MODEL_PATH = Path(MODEL_DIR / "model.pkl")
 
-    with open(input_path,"r") as f:
-        numbers = [int(line.strip()) for line in f.readlines()]
+TARGET = "survived"
 
-    mean_value = sum(numbers) / len(numbers) + 1
 
-     
-    
-    results = {
-        "seed": seed,
-        "mean": mean_value,
-        "data": numbers, 
-    }
+def main():
+    df = pd.read_csv(TRAIN_PATH)
 
-    output_path = Path("models/run.json")
+    X = df.drop(columns=[TARGET])
+    y = df[TARGET]
 
-    with open(output_path, "w") as f:
-        json.dump(results,f,indent=4)
+    model = LogisticRegression(max_iter=1000)
 
+    model.fit(X,y)
+
+    MODEL_DIR.mkdir(parents=True,exist_ok=True)
+    joblib.dump(model,MODEL_PATH)
 
     print("Training complete.")
-    print("Mean", mean_value)
-    
+    print(f"Model saved to {MODEL_PATH}")
 
-if __name__== "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--seed", type=int, default=42)
-    args = parser.parse_args()
 
-    train(seed=args.seed)
+
+if __name__ == "__main__":
+    main()

@@ -3,35 +3,56 @@ stages:
   train:
     cmd: python src/train.py --seed 42
     deps:
-    - path: data/processed.txt
+    - path: data/processed/train.csv
       hash: md5
-      md5: 0f117fb6a9c6e78d39b455dd5ee482ce
-      size: 26
+      md5: da46d2f86552ae36afa9e220682c560c
+      size: 55775
     - path: src/train.py
       hash: md5
-      md5: ca4d4e025744d3d1bc68e8ce055cd369
-      size: 799
-    params:
-      params.yaml:
-        seed: 42
+      md5: c3e15ec4fea6acd3f2ee4f37bfd963b8
+      size: 646
     outs:
-    - path: models/run.json
+    - path: models/model.pkl
       hash: md5
-      md5: e6c7bbc40f8ddd008f323e2b0a84764e
-      size: 141
+      md5: 9b39e2a0e7379aea54c4f52168d94cb1
+      size: 1455
   preprocess:
     cmd: python src/preprocess.py
     deps:
-    - path: data/raw.txt
+    - path: data/raw/titanic.csv
       hash: md5
-      md5: 702fafd8f5b2734dce5653c0a8a077c2
-      size: 22
+      md5: 6a7a2ed01936ef56e903ba2bb2f6fbc6
+      size: 57910
     - path: src/preprocess.py
       hash: md5
-      md5: a61268f854661321de10b06fe765f095
-      size: 571
+      md5: 7f2b56aaae90c35af2939e74b99274f4
+      size: 2821
     outs:
-    - path: data/processed.txt
+    - path: data/processed/test.csv
       hash: md5
-      md5: 0f117fb6a9c6e78d39b455dd5ee482ce
-      size: 26
+      md5: 350b91678fa8976fb1c27b92d2e75b25
+      size: 14117
+    - path: data/processed/train.csv
+      hash: md5
+      md5: da46d2f86552ae36afa9e220682c560c
+      size: 55775
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 350b91678fa8976fb1c27b92d2e75b25
+      size: 14117
+    - path: models/model.pkl
+      hash: md5
+      md5: 9b39e2a0e7379aea54c4f52168d94cb1
+      size: 1455
+    - path: src/evaluate.py
+      hash: md5
+      md5: 21d29bdc7b789d97f23727419c690ffa
+      size: 1110
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: 346995835b4623a91c6a236485101fe2
+      size: 164

@@ -3,16 +3,24 @@ stages:
     cmd: python src/preprocess.py
     deps:
       - src/preprocess.py
-      - data/raw.txt
+      - data/raw/titanic.csv
     outs:
-      - data/processed.txt
+      - data/processed/train.csv
+      - data/processed/test.csv
 
   train:
     cmd: python src/train.py --seed ${seed}
     deps:
       - src/train.py
-      - data/processed.txt
-    params:
-      - seed
+      - data/processed/train.csv
     outs:
-      - models/run.json
+      - models/model.pkl
+  
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - data/processed/test.csv
+      - models/model.pkl
+    outs:
+      - metrics/metrics.json

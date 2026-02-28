@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   train:
-    cmd: python src/train.py --seed 42
+    cmd: python src/train.py
     deps:
     - path: data/processed/train.csv
       hash: md5
@@ -9,8 +9,8 @@ stages:
       size: 55775
     - path: src/train.py
       hash: md5
-      md5: c3e15ec4fea6acd3f2ee4f37bfd963b8
-      size: 646
+      md5: 4de1feee6cf87c5360a54f4cc51f0b57
+      size: 792
     outs:
     - path: models/model.pkl
       hash: md5

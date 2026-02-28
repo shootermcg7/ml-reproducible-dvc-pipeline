@@ -2,6 +2,7 @@ import pandas as pd
 from pathlib import Path
 from sklearn.linear_model import LogisticRegression
 import joblib
+import yaml
 
 TRAIN_PATH = Path("data/processed/train.csv")
 MODEL_DIR = Path("models")
@@ -16,7 +17,12 @@ def main():
     X = df.drop(columns=[TARGET])
     y = df[TARGET]
 
-    model = LogisticRegression(max_iter=1000)
+    with open("params.yaml", "r") as f:
+        params = yaml.safe_load(f)
+
+    max_iter = params["train"]["max_iter"]
+    
+    model = LogisticRegression(max_iter=max_iter)
 
     model.fit(X,y)
 

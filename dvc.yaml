@@ -9,7 +9,7 @@ stages:
       - data/processed/test.csv
 
   train:
-    cmd: python src/train.py --seed ${seed}
+    cmd: python src/train.py
     deps:
       - src/train.py
       - data/processed/train.csv

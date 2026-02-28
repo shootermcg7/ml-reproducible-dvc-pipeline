@@ -22,5 +22,5 @@ stages:
       - src/evaluate.py
       - data/processed/test.csv
       - models/model.pkl
-    outs:
+    metrics:
       - metrics/metrics.json

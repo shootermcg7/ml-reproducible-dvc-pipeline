@@ -13,6 +13,8 @@ stages:
     deps:
       - src/train.py
       - data/processed/train.csv
+    params:
+      - train.max_iter
     outs:
       - models/model.pkl
   

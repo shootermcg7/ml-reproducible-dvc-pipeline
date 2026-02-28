@@ -11,6 +11,9 @@ stages:
       hash: md5
       md5: 4de1feee6cf87c5360a54f4cc51f0b57
       size: 792
+    params:
+      params.yaml:
+        train.max_iter: 1000
     outs:
     - path: models/model.pkl
       hash: md5

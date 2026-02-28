@@ -1,4 +1,1 @@
-[core]
-    remote = localremote
-['remote "localremote"']
-    url = ../../ml-system-dvc-remote
+
